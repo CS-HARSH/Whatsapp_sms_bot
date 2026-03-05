@@ -1,0 +1,1002 @@
+<!-- fast2sms-platform/frontend/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast2SMS - Bulk Messaging Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        header .btn {
+            background: white;
+            color: #667eea;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .content {
+            display: flex;
+        }
+
+        aside {
+            width: 250px;
+            background: #f8f9fa;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .nav-item {
+            padding: 20px;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover {
+            background: white;
+            border-left-color: #667eea;
+        }
+
+        .nav-item.active {
+            background: white;
+            border-left-color: #667eea;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .char-count {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #ddd;
+            color: #333;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .table th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            color: #333;
+            font-weight: bold;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .file-upload {
+            border: 2px dashed #667eea;
+            padding: 30px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            background: #f0f4ff;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            color: #666;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <h1>📱 Fast2SMS Platform</h1>
+            <button class="btn" onclick="showSection('settings')">⚙️ Settings</button>
+        </header>
+
+        <div class="content">
+            <!-- SIDEBAR -->
+            <aside>
+                <div class="nav-item active" onclick="showSection('dashboard')">📊 Dashboard</div>
+                <div class="nav-item" onclick="showSection('send')">📤 Send Message</div>
+                <div class="nav-item" onclick="showSection('contacts')">👥 Contacts</div>
+                <div class="nav-item" onclick="showSection('templates')">📋 Templates</div>
+                <div class="nav-item" onclick="showSection('campaigns')">🎯 Campaigns</div>
+                <div class="nav-item" onclick="showSection('settings')">⚙️ Settings</div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main>
+                <!-- ALERT -->
+                <div id="alert" class="alert"></div>
+
+                <!-- DASHBOARD SECTION -->
+                <div id="dashboard" class="section active">
+                    <h2>📊 Dashboard</h2>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat-contacts">0</div>
+                            <div class="stat-label">Total Contacts</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat-campaigns">0</div>
+                            <div class="stat-label">Total Campaigns</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat-sent">0</div>
+                            <div class="stat-label">Messages Sent</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat-failed">0</div>
+                            <div class="stat-label">Failed Messages</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEND MESSAGE SECTION -->
+                <div id="send" class="section">
+                    <h2>📤 Send Message</h2>
+                    
+                    <div class="tabs">
+                        <div class="tab active" onclick="switchTab('send-tab-1')">Quick Send</div>
+                        <div class="tab" onclick="switchTab('send-tab-2')">From Template</div>
+                    </div>
+
+                    <!-- QUICK SEND -->
+                    <div id="send-tab-1" class="tab-content active">
+                        <div class="form-group">
+                            <label>Message Type</label>
+                            <select id="messageType" onchange="updateCharCount()">
+                                <option value="sms">📞 SMS (160 characters max)</option>
+                                <option value="whatsapp">💬 WhatsApp (No limit)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Select Recipients</label>
+                            <select id="recipientType">
+                                <option value="all">All Contacts</option>
+                                <option value="group">Specific Group</option>
+                                <option value="manual">Enter Phone Numbers</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="manualPhones" style="display: none;">
+                            <label>Phone Numbers (one per line)</label>
+                            <textarea id="phoneNumbers" placeholder="+91xxxxxxxxxx
++91yyyyyyyyyy"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Your Message</label>
+                            <textarea id="messageText" placeholder="Write your message here... You can use {{name}} for personalization" onkeyup="updateCharCount()"></textarea>
+                            <div class="char-count">
+                                <span id="charCount">0</span>/160 characters
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="useSchedule"> Schedule for Later
+                            </label>
+                        </div>
+
+                        <div class="form-group" id="scheduleDiv" style="display: none;">
+                            <label>Send Date & Time</label>
+                            <input type="datetime-local" id="scheduleTime">
+                        </div>
+
+                        <button onclick="sendMessage()">Send Message</button>
+                    </div>
+
+                    <!-- FROM TEMPLATE -->
+                    <div id="send-tab-2" class="tab-content">
+                        <div class="form-group">
+                            <label>Select Template</label>
+                            <select id="templateSelect">
+                                <option value="">Choose a template...</option>
+                            </select>
+                        </div>
+                        <button onclick="loadTemplate()">Load Template</button>
+                        <button onclick="sendMessage()" style="margin-left: 10px;">Send</button>
+                    </div>
+                </div>
+
+                <!-- CONTACTS SECTION -->
+                <div id="contacts" class="section">
+                    <h2>👥 Contacts</h2>
+
+                    <div class="tabs">
+                        <div class="tab active" onclick="switchTab('contacts-tab-1')">My Contacts</div>
+                        <div class="tab" onclick="switchTab('contacts-tab-2')">Add New</div>
+                        <div class="tab" onclick="switchTab('contacts-tab-3')">Import File</div>
+                    </div>
+
+                    <!-- LIST CONTACTS -->
+                    <div id="contacts-tab-1" class="tab-content active">
+                        <button onclick="refreshContacts()">🔄 Refresh</button>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Group</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contactsList">
+                                <tr><td colspan="4" style="text-align: center; padding: 40px;">No contacts yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- ADD CONTACT -->
+                    <div id="contacts-tab-2" class="tab-content">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" id="contactName" placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="contactPhone" placeholder="+91xxxxxxxxxx">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email (Optional)</label>
+                                <input type="email" id="contactEmail" placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Group</label>
+                                <input type="text" id="contactGroup" placeholder="Friends, Customers, etc.">
+                            </div>
+                        </div>
+                        <button onclick="addContact()">Add Contact</button>
+                    </div>
+
+                    <!-- IMPORT FILE -->
+                    <div id="contacts-tab-3" class="tab-content">
+                        <p>📊 Upload Excel or CSV file with columns: Name, Phone, Email, Group</p>
+                        <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                            <div>📁 Click to select file or drag & drop</div>
+                            <input type="file" id="fileInput" accept=".xlsx,.csv" onchange="uploadFile(event)">
+                        </div>
+                        <div id="uploadProgress" style="margin-top: 20px; display: none;">
+                            <div class="spinner"></div>
+                            <p>Uploading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEMPLATES SECTION -->
+                <div id="templates" class="section">
+                    <h2>📋 Message Templates</h2>
+
+                    <div class="tabs">
+                        <div class="tab active" onclick="switchTab('templates-tab-1')">My Templates</div>
+                        <div class="tab" onclick="switchTab('templates-tab-2')">Create New</div>
+                    </div>
+
+                    <!-- LIST TEMPLATES -->
+                    <div id="templates-tab-1" class="tab-content active">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Preview</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="templatesList">
+                                <tr><td colspan="4" style="text-align: center; padding: 40px;">No templates yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- CREATE TEMPLATE -->
+                    <div id="templates-tab-2" class="tab-content">
+                        <div class="form-group">
+                            <label>Template Name</label>
+                            <input type="text" id="templateName" placeholder="e.g., Order Confirmation">
+                        </div>
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select id="templateType">
+                                <option value="sms">SMS</option>
+                                <option value="whatsapp">WhatsApp</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea id="templateMessage" placeholder="Hi {{name}}, your order {{order_id}} is confirmed!"></textarea>
+                            <small>💡 Use {{name}}, {{phone}}, {{order_id}}, etc. for personalization</small>
+                        </div>
+                        <button onclick="saveTemplate()">Save Template</button>
+                    </div>
+                </div>
+
+                <!-- CAMPAIGNS SECTION -->
+                <div id="campaigns" class="section">
+                    <h2>🎯 Campaign History</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Campaign Name</th>
+                                <th>Type</th>
+                                <th>Total</th>
+                                <th>Sent</th>
+                                <th>Failed</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="campaignsList">
+                            <tr><td colspan="7" style="text-align: center; padding: 40px;">No campaigns yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- SETTINGS SECTION -->
+                <div id="settings" class="section">
+                    <h2>⚙️ Settings</h2>
+                    
+                    <div style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                        <strong>⚠️ Important:</strong> Get your API key from <a href="https://www.fast2sms.com" target="_blank">www.fast2sms.com</a> (Free account available!)
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fast2SMS API Key</label>
+                        <input type="password" id="apiKey" placeholder="Paste your API key here">
+                        <small>🔒 Your API key is stored locally and never shared</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sender Name (for SMS)</label>
+                        <input type="text" id="senderName" placeholder="Your Company Name" maxlength="11">
+                        <small>Max 11 characters</small>
+                    </div>
+
+                    <button onclick="saveSettings()">Save Settings</button>
+                    <div id="settingsStatus" style="margin-top: 15px; color: green;"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Initialize
+        window.onload = function() {
+            loadSettings();
+            refreshDashboard();
+            loadContacts();
+            loadTemplates();
+            loadCampaigns();
+            
+            // Schedule checkbox
+            document.getElementById('useSchedule').addEventListener('change', function() {
+                document.getElementById('scheduleDiv').style.display = this.checked ? 'block' : 'none';
+            });
+
+            // Recipient type change
+            document.getElementById('recipientType').addEventListener('change', function() {
+                document.getElementById('manualPhones').style.display = this.value === 'manual' ? 'block' : 'none';
+            });
+        };
+
+        // Show section
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Switch tab
+        function switchTab(tabId) {
+            const parent = event.target.parentElement;
+            parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            parent.parentElement.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Load settings
+        async function loadSettings() {
+            const res = await fetch('/api/settings');
+            const data = await res.json();
+            if (data.data) {
+                document.getElementById('apiKey').value = data.data.api_key || '';
+                document.getElementById('senderName').value = data.data.sender_name || '';
+            }
+        }
+
+        // Save settings
+        async function saveSettings() {
+            const apiKey = document.getElementById('apiKey').value;
+            const senderName = document.getElementById('senderName').value;
+
+            if (!apiKey) {
+                showAlert('Please enter your Fast2SMS API key!', 'error');
+                return;
+            }
+
+            const res = await fetch('/api/settings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ api_key: apiKey, sender_name: senderName })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                showAlert('✅ Settings saved! You can now send messages.', 'success');
+                document.getElementById('settingsStatus').textContent = '✅ API Key is configured';
+            } else {
+                showAlert('❌ Error saving settings', 'error');
+            }
+        }
+
+        // Refresh dashboard
+        async function refreshDashboard() {
+            const res = await fetch('/api/stats');
+            const data = await res.json();
+            if (data.success) {
+                document.getElementById('stat-contacts').textContent = data.data.total_contacts;
+                document.getElementById('stat-campaigns').textContent = data.data.total_campaigns;
+                document.getElementById('stat-sent').textContent = data.data.total_sent;
+                document.getElementById('stat-failed').textContent = data.data.total_failed;
+            }
+        }
+
+        // Load contacts
+        async function loadContacts() {
+            const res = await fetch('/api/contacts');
+            const data = await res.json();
+            const tbody = document.getElementById('contactsList');
+
+            if (!data.data || data.data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 40px;">No contacts yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.data.map(c => `
+                <tr>
+                    <td>${c.name || '-'}</td>
+                    <td>${c.phone}</td>
+                    <td>${c.group_name || '-'}</td>
+                    <td><button class="btn btn-danger" onclick="deleteContact(${c.id})">Delete</button></td>
+                </tr>
+            `).join('');
+        }
+
+        // Add contact
+        async function addContact() {
+            const name = document.getElementById('contactName').value;
+            const phone = document.getElementById('contactPhone').value;
+            const email = document.getElementById('contactEmail').value;
+            const group = document.getElementById('contactGroup').value;
+
+            if (!phone) {
+                showAlert('Please enter phone number!', 'error');
+                return;
+            }
+
+            const res = await fetch('/api/contacts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, phone, email, group_name: group })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                showAlert('✅ Contact added!', 'success');
+                document.getElementById('contactName').value = '';
+                document.getElementById('contactPhone').value = '';
+                document.getElementById('contactEmail').value = '';
+                document.getElementById('contactGroup').value = '';
+                loadContacts();
+            } else {
+                showAlert(data.error || 'Error adding contact', 'error');
+            }
+        }
+
+        // Delete contact
+        async function deleteContact(id) {
+            if (!confirm('Are you sure?')) return;
+
+            const res = await fetch(`/api/contacts/${id}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (data.success) {
+                showAlert('✅ Contact deleted!', 'success');
+                loadContacts();
+            }
+        }
+
+        // Upload file
+        async function uploadFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            document.getElementById('uploadProgress').style.display = 'block';
+
+            const res = await fetch('/api/upload-contacts', {
+                method: 'POST',
+                body: formData
+            });
+
+            document.getElementById('uploadProgress').style.display = 'none';
+            const data = await res.json();
+
+            if (data.success) {
+                showAlert(`✅ ${data.message}`, 'success');
+                loadContacts();
+            } else {
+                showAlert(data.error || 'Error uploading file', 'error');
+            }
+        }
+
+        // Refresh contacts
+        function refreshContacts() {
+            loadContacts();
+            showAlert('✅ Contacts refreshed!', 'success');
+        }
+
+        // Save template
+        async function saveTemplate() {
+            const name = document.getElementById('templateName').value;
+            const type = document.getElementById('templateType').value;
+            const message = document.getElementById('templateMessage').value;
+
+            if (!name || !message) {
+                showAlert('Please fill all fields!', 'error');
+                return;
+            }
+
+            const res = await fetch('/api/templates', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, message, type })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                showAlert('✅ Template saved!', 'success');
+                document.getElementById('templateName').value = '';
+                document.getElementById('templateMessage').value = '';
+                loadTemplates();
+            }
+        }
+
+        // Load templates
+        async function loadTemplates() {
+            const res = await fetch('/api/templates');
+            const data = await res.json();
+
+            if (!data.data || data.data.length === 0) {
+                document.getElementById('templatesList').innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 40px;">No templates yet</td></tr>';
+                document.getElementById('templateSelect').innerHTML = '<option value="">Choose a template...</option>';
+                return;
+            }
+
+            // Update table
+            document.getElementById('templatesList').innerHTML = data.data.map(t => `
+                <tr>
+                    <td>${t.name}</td>
+                    <td><span class="badge badge-info">${t.type}</span></td>
+                    <td>${t.message.substring(0, 50)}...</td>
+                    <td><button class="btn btn-danger" onclick="deleteTemplate(${t.id})">Delete</button></td>
+                </tr>
+            `).join('');
+
+            // Update select
+            document.getElementById('templateSelect').innerHTML = '<option value="">Choose a template...</option>' +
+                data.data.map(t => `<option value="${t.id}" data-msg="${t.message}">${t.name}</option>`).join('');
+        }
+
+        // Load template
+        function loadTemplate() {
+            const select = document.getElementById('templateSelect');
+            const option = select.options[select.selectedIndex];
+            if (option.value) {
+                document.getElementById('messageText').value = option.dataset.msg;
+                updateCharCount();
+            }
+        }
+
+        // Delete template
+        async function deleteTemplate(id) {
+            if (!confirm('Delete this template?')) return;
+            // Implement delete if needed
+        }
+
+        // Load campaigns
+        async function loadCampaigns() {
+            const res = await fetch('/api/campaigns');
+            const data = await res.json();
+
+            if (!data.data || data.data.length === 0) {
+                document.getElementById('campaignsList').innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px;">No campaigns yet</td></tr>';
+                return;
+            }
+
+            document.getElementById('campaignsList').innerHTML = data.data.map(c => `
+                <tr>
+                    <td>${c.campaign_name}</td>
+                    <td><span class="badge badge-info">${c.type}</span></td>
+                    <td>${c.total_contacts}</td>
+                    <td>${c.sent}</td>
+                    <td>${c.failed}</td>
+                    <td><span class="badge badge-${c.status === 'completed' ? 'success' : 'warning'}">${c.status}</span></td>
+                    <td>${new Date(c.created_at).toLocaleDateString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Update character count
+        function updateCharCount() {
+            const text = document.getElementById('messageText').value;
+            const type = document.getElementById('messageType').value;
+            const maxChars = type === 'sms' ? 160 : 9999;
+            
+            document.getElementById('charCount').textContent = text.length;
+            
+            if (type === 'sms' && text.length > 160) {
+                showAlert('⚠️ SMS messages should be max 160 characters!', 'warning');
+            }
+        }
+
+        // Send message
+        async function sendMessage() {
+            const apiKey = document.getElementById('apiKey').value;
+            if (!apiKey) {
+                showAlert('❌ Please configure Fast2SMS API key in Settings first!', 'error');
+                return;
+            }
+
+            const message = document.getElementById('messageText').value;
+            const type = document.getElementById('messageType').value;
+            const recipientType = document.getElementById('recipientType').value;
+
+            if (!message) {
+                showAlert('Please write a message!', 'error');
+                return;
+            }
+
+            showAlert('📤 Sending message... This may take a few moments...', 'info');
+
+            try {
+                const res = await fetch('/api/send-campaign', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        campaign_name: `Campaign ${new Date().toLocaleString()}`,
+                        message,
+                        type,
+                        template_message: message
+                    })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    showAlert(`✅ ${data.message}`, 'success');
+                    document.getElementById('messageText').value = '';
+                    loadCampaigns();
+                    refreshDashboard();
+                } else {
+                    showAlert(data.error || 'Error sending message', 'error');
+                }
+            } catch (error) {
+                showAlert('Error: ' + error.message, 'error');
+            }
+        }
+
+        // Show alert
+        function showAlert(message, type = 'info') {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert alert-${type} show`;
+            
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
