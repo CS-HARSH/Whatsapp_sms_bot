@@ -466,7 +466,7 @@ Your Fast2SMS Bulk Messaging Platform is ready to use!
 ---
 
 **Version:** 1.0.0  
-**Last Updated:** March 2024  
+**Last Updated:** March 2026  
 **Status:** Ready to Use ✅
 
 **Built for simplicity. Designed for everyone. No coding needed!** 🎉
